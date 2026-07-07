@@ -98,6 +98,8 @@ defect-inspection-vision/
 │   ├── train_eval.py      # fit on good, evaluate, export metrics + figures
 │   ├── viz.py             # ROC / score / heatmap / summary plots
 │   └── app.py             # Streamlit inspection-station UI
+├── notebooks/
+│   └── defect_inspection_walkthrough.ipynb  # runnable, outputs embedded
 ├── reports/figures/       # ROC, score distributions, summary
 ├── reports/heatmaps/      # localised defect overlays
 ├── data/                  # MVTec categories (git-ignored, reproducible)
@@ -113,6 +115,12 @@ pip install -r requirements.txt
 python src/download_data.py   # fetch metal_nut + cable (ungated HF mirror)
 python src/train_eval.py      # fit + evaluate + generate all figures
 streamlit run src/app.py      # launch the inspection UI
+```
+
+Or run the whole thing interactively in the notebook (outputs already embedded):
+
+```bash
+jupyter notebook notebooks/defect_inspection_walkthrough.ipynb
 ```
 
 ## Tech stack

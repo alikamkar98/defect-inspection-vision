@@ -6,3 +6,5 @@ matplotlib
 Pillow
 huggingface_hub
 streamlit
+pandas
+jupyter
