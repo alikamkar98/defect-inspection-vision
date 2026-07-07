@@ -19,3 +19,6 @@ env/
 # os
 .DS_Store
 Thumbs.db
+
+# intermediate doc build artifact
+docs/*.docx
