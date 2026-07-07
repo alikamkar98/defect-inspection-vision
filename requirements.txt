@@ -8,3 +8,5 @@ huggingface_hub
 streamlit
 pandas
 jupyter
+ultralytics
+opencv-python

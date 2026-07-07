@@ -4,6 +4,11 @@ data/raw/*
 data/processed/*.pt
 data/processed/_upload.png
 
+# synthetic rivet dataset + YOLO runs (reproducible via src/rivets/)
+data/rivets/
+# YOLO checkpoints (yolov8n.pt, yolo11n.pt, best.pt ...)
+*.pt
+
 # python
 __pycache__/
 *.pyc

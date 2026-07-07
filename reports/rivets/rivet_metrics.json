@@ -1,0 +1,6 @@
+{
+  "n_test_panels": 40,
+  "verdict_accuracy": 1.0,
+  "count_mae": 0.0,
+  "panels_with_missing_defect": 30
+}

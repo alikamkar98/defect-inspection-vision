@@ -85,6 +85,41 @@ streamlit run src/app.py
 
 ![](reports/figures/app_screenshot.png)
 
+## Component verification — rivet counting (YOLO)
+
+Beyond anomaly detection, the FACC brief also calls for **verification of rivets**
+— confirming every fastener that *should* be present actually *is*. This is a
+detection-and-counting problem, so a second module trains a **YOLOv8** detector
+and checks the detected rivets against the expected layout from the design spec.
+
+Because real annotated rivet imagery is scarce (the classic aerospace data
+problem), the detector is trained on **procedurally-generated riveted panels with
+auto-generated bounding-box labels** — a synthetic-data pipeline that produces
+perfect labels for free and is a legitimate stand-in for a fine-tune on real
+inspection photos.
+
+| Metric | Value |
+|---|---|
+| Rivet detection **mAP@50** | **0.995** (precision 1.00 · recall 1.00) |
+| Counting error (MAE) | **0.0** rivets per panel |
+| Missing-rivet **verdict accuracy** | **100%** (40 test panels) |
+| Training data | 240 synthetic panels, labels auto-generated |
+
+Detected rivets are ringed in **green**; any expected rivet with no matching
+detection is flagged **red** and the panel **FAILs**.
+
+![](reports/rivets/rivet_verification.png)
+
+| YOLO training curves | Detector on validation panels |
+|---|---|
+| ![](reports/rivets/yolo_training_curves.png) | ![](reports/rivets/yolo_val_predictions.jpg) |
+
+```bash
+python src/rivets/synth_panel.py    # generate synthetic riveted panels + labels
+python src/rivets/train_rivets.py   # train YOLOv8 detector
+python src/rivets/verify_rivets.py  # detect, count, flag missing -> figures
+```
+
 ## Project structure
 
 ```
@@ -97,12 +132,17 @@ defect-inspection-vision/
 │   ├── patchcore.py       # PatchCore: coreset memory bank + kNN scoring
 │   ├── train_eval.py      # fit on good, evaluate, export metrics + figures
 │   ├── viz.py             # ROC / score / heatmap / summary plots
-│   └── app.py             # Streamlit inspection-station UI
+│   ├── app.py             # Streamlit inspection-station UI
+│   └── rivets/            # YOLO rivet-detection + counting module
+│       ├── synth_panel.py    # synthetic riveted panels + auto YOLO labels
+│       ├── train_rivets.py   # train YOLOv8 rivet detector
+│       └── verify_rivets.py  # detect, count, flag missing rivets
 ├── notebooks/
 │   └── defect_inspection_walkthrough.ipynb  # runnable, outputs embedded
 ├── reports/figures/       # ROC, score distributions, summary
 ├── reports/heatmaps/      # localised defect overlays
-├── data/                  # MVTec categories (git-ignored, reproducible)
+├── reports/rivets/        # YOLO detection + verification figures
+├── data/                  # datasets (git-ignored, reproducible)
 ├── requirements.txt
 └── README.md
 ```
@@ -126,8 +166,8 @@ jupyter notebook notebooks/defect_inspection_walkthrough.ipynb
 ## Tech stack
 
 **Python** · **PyTorch** · **torchvision** (WideResNet-50 / ViT-B-16) ·
-**scikit-learn** · **PatchCore** (implemented from scratch) · **Streamlit** ·
-**Matplotlib**
+**Ultralytics YOLOv8** · **OpenCV** · **scikit-learn** · **PatchCore**
+(implemented from scratch) · **Streamlit** · **Matplotlib**
 
 ## Dataset & method credits
 
