@@ -1,0 +1,16 @@
+# data is large + reproducible via src/download_data.py
+data/raw/*
+!data/raw/README.md
+data/processed/*.pt
+data/processed/_upload.png
+
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+env/
+
+# os
+.DS_Store
+Thumbs.db

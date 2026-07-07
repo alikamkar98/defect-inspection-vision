@@ -1,0 +1,40 @@
+[
+  {
+    "category": "metal_nut",
+    "backbone": "wide_resnet50_2",
+    "n_train_good": 220,
+    "n_test": 115,
+    "n_test_defect": 93,
+    "bank_size": 5632,
+    "image_auroc": 1.0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "threshold": 4.116239547729492,
+    "confusion": {
+      "tp": 93,
+      "fp": 0,
+      "fn": 0,
+      "tn": 22
+    },
+    "fit_seconds": 120.9
+  },
+  {
+    "category": "cable",
+    "backbone": "wide_resnet50_2",
+    "n_train_good": 224,
+    "n_test": 150,
+    "n_test_defect": 92,
+    "bank_size": 5734,
+    "image_auroc": 0.9801,
+    "recall": 0.9565,
+    "precision": 0.9362,
+    "threshold": 4.626990795135498,
+    "confusion": {
+      "tp": 88,
+      "fp": 6,
+      "fn": 4,
+      "tn": 52
+    },
+    "fit_seconds": 143.5
+  }
+]
